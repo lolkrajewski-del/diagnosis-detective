@@ -11,7 +11,7 @@ Everything is in `cases.js`, with instructions at the top of the file:
 - `family`: the 6 family duel cases
 - `decoys`: wrong answers for the search list
 
-The 20 easier anatomy and first-year questions are in `firstyear.js`, with their own instructions at the top.
+The 48 easier anatomy, histology and first-year questions are in `firstyear.js`, with their own instructions at the top.
 
 Open `index.html` in a browser to check your changes. If the page is blank, a quotation mark or comma in `cases.js` or `firstyear.js` is probably missing.
 

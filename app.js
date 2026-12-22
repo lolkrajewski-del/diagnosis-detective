@@ -22,9 +22,9 @@ const T = {
     ranks: ["Świeżynka w kitlu", "Tropicielka objawów", "Inspektorka Stetoskop", "Komisarz Diagnoza", "Legenda diagnostyki"],
     toNext: n => `Jeszcze ${n} pkt do kolejnej rangi`, topRank: "Najwyższa ranga. Czapki z głów!",
     pts: "pkt", streak: n => `Seria: ${n}`, best: n => `Najlepsza seria: ${n}`,
-    lab: "Piernikowe laboratorium", labSub: "Anatomia i pierwszy rok. Zawsze 4 odpowiedzi do wyboru.", labBack: "← Pierniki", labQ: "Czym jestem?",
+    lab: "Piernikowe laboratorium", labSub: "Anatomia, histologia i pierwszy rok. Zawsze 4 odpowiedzi do wyboru.", labBack: "← Pierniki", labQ: "Czym jestem?",
     labHello: ["Zgadnij, kto ukrywa się w pierniku! Im mniej wskazówek, tym więcej punktów.", "Pachnie świetnie! Bierz następny.", "Taca prawie pełna. Uczelnia może się schować!", "Wszystkie pierniki polukrowane! Anatomia zjedzona na śniadanie."],
-    trays: { anatomy: "Anatomia", basics: "Komórki, tkanki, cząsteczki" }, labNo: n => `Piernik ${n}`, labRight: "Zgadza się!", labNext: "Następny piernik", labAll: "Wróć do pierników",
+    trays: { anatomy: "Anatomia", bones: "Czaszka i mięśnie", circulation: "Serce, krążenie, wątroba, nerki", basics: "Komórki i fizjologia", histology: "Histologia" }, labNo: n => `Piernik ${n}`, labRight: "Zgadza się!", labNext: "Następny piernik", labAll: "Wróć do pierników",
     labWrong: ["Nie tym razem! Masz za to nową wskazówkę.", "Blisko, ale to nie to. Czytaj dalej.", "Pudło! Skreślamy i szukamy dalej."], labLast: "Nie to! Została już krótsza lista.",
     labPraise: ["Od pierwszej wskazówki! Profesorka anatomii!", "Pięknie, dwie wskazówki wystarczyły.", "Brawo, elegancko wydedukowane!", "Jest! Teraz już na pewno zapamiętasz."], labQuestion: "pytanie",
     duel: "Pojedynek rodzinny", duelSub: "Jeden telefon, 6 osobnych spraw. Czy lekarze mają szansę?", duelGo: "Wróć do pojedynku",
@@ -69,9 +69,9 @@ const T = {
     ranks: ["Rookie in a White Coat", "Symptom Sleuth", "Inspector Stethoscope", "Chief Diagnosis Detective", "Diagnosis Legend"],
     toNext: n => `${n} pts to the next rank`, topRank: "Top rank. Hats off!",
     pts: "pts", streak: n => `Streak: ${n}`, best: n => `Best streak: ${n}`,
-    lab: "The Gingerbread Lab", labSub: "Anatomy and first year. Always 4 answers to choose from.", labBack: "← Gingerbread", labQ: "What am I?",
+    lab: "The Gingerbread Lab", labSub: "Anatomy, histology and first year. Always 4 answers to choose from.", labBack: "← Gingerbread", labQ: "What am I?",
     labHello: ["Guess who’s hiding in the gingerbread! Fewer clues means more points.", "Smells wonderful! Take the next one.", "The tray is almost full. Lectures can’t compete!", "Every gingerbread is iced! You had anatomy for breakfast."],
-    trays: { anatomy: "Anatomy", basics: "Cells, tissues, molecules" }, labNo: n => `Gingerbread ${n}`, labRight: "That’s it!", labNext: "Next gingerbread", labAll: "Back to the gingerbread",
+    trays: { anatomy: "Anatomy", bones: "Skull and muscles", circulation: "Heart, circulation, liver, kidneys", basics: "Cells and physiology", histology: "Histology" }, labNo: n => `Gingerbread ${n}`, labRight: "That’s it!", labNext: "Next gingerbread", labAll: "Back to the gingerbread",
     labWrong: ["Not this time! But you get a new clue.", "Close, but no. Read on.", "Missed! Cross it out and keep looking."], labLast: "Not that one! The list just got shorter.",
     labPraise: ["From the very first clue! Professor of anatomy!", "Lovely, two clues were enough.", "Bravo, elegantly deduced!", "Got it! Now you’ll remember it for good."], labQuestion: "the question",
     duel: "Family duel", duelSub: "One phone, 6 separate cases. Do the doctors stand a chance?", duelGo: "Back to the duel",
@@ -192,7 +192,10 @@ const doneCount = () => D.solo.filter(c => S.cases[c.id]).length;
 const nextIndex = () => D.solo.findIndex(c => !S.cases[c.id]);
 const labDone = () => LAB.filter(c => S.lab[c.id]).length;
 const labItem = () => LAB.find(c => c.id === view.id);
-const labNext = () => LAB.find(c => !S.lab[c.id]);
+const labNext = () => {     // stay on the tray you are playing, then move to the next one
+  const left = LAB.filter(c => !S.lab[c.id]), here = labItem();
+  return left.find(c => here && c.group === here.group) || left[0];
+};
 const labName = id => { const c = LAB.find(x => x.id === id); return c ? c.answer[S.lang] : D.terms[id][S.lang === "pl" ? 0 : 1]; };
 const labWorth = p => 500 - p.open * 100 - (p.late ? 50 : 0);
 const soloCase = () => D.solo.find(c => c.id === view.id);
@@ -233,8 +236,8 @@ const SCREENS = {
   lab() {
     const L = t(), n = labDone(), nx = labNext();
     const tray = g => `<h2 class="tray-title">${L.trays[g]}</h2><div class="tray">${LAB.map((c, i) => c.group !== g ? "" : `<button class="man ${S.lab[c.id] ? "done" : nx === c ? "next" : ""}" data-act="labOpen" data-id="${c.id}" aria-label="${esc(`${L.labNo(i + 1)}: ${S.lab[c.id] ? `${c.answer[S.lang]}, ${S.lab[c.id].score} ${L.pts}` : c.title[S.lang]}`)}">${manSvg(!!S.lab[c.id])}<span>${esc(S.lab[c.id] ? c.answer[S.lang].replace(/ \(.*/, "") : c.title[S.lang])}</span></button>`).join("")}</div>`;
-    return `<h1 class="home-title">${L.lab}</h1>${say(L.labHello[n === 0 ? 0 : n < 14 ? 1 : n < LAB.length ? 2 : 3], n === LAB.length ? "happy" : "")}
-      <p class="lab-count">${n} / ${LAB.length}</p>${tray("anatomy")}${tray("basics")}`;
+    return `<h1 class="home-title">${L.lab}</h1>${say(L.labHello[n === 0 ? 0 : n < LAB.length * .7 ? 1 : n < LAB.length ? 2 : 3], n === LAB.length ? "happy" : "")}
+      <p class="lab-count">${n} / ${LAB.length}</p>${Object.keys(L.trays).map(tray).join("")}`;
   },
 
   labq() {

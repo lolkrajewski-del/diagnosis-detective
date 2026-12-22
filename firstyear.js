@@ -1,12 +1,13 @@
 /* ============================================================================
-   THE GINGERBREAD LAB: ANATOMY AND FIRST-YEAR QUESTIONS
+   THE GINGERBREAD LAB: ANATOMY, HISTOLOGY AND FIRST-YEAR QUESTIONS
    ----------------------------------------------------------------------------
    Easier questions: "What am I?" Four answers are always on show.
    Edit any text between the quotation marks. If a text itself needs a quote
    mark, use „ ” or ’ rather than ".
 
    Each question has:
-     group     "anatomy" or "basics" (which tray the gingerbread sits on)
+     group     "anatomy", "bones", "circulation", "basics" or "histology"
+               (which tray the gingerbread sits on)
      title     shown before the answer is known, so don't give it away
      clues     4 clues, hardest first. type: where | looks | job | clinic | name
      answer    in Polish, English and Italian
@@ -330,6 +331,470 @@ window.DD.lab = [
     ]
   },
 
+  /* ========================== SKULL AND MUSCLES ========================= */
+  {
+    id: "mandible", group: "bones",
+    title: { pl: "Gaduła", en: "The Chatterbox" },
+    clues: [
+      { type: "looks", pl: "Zaczynam jako dwie połówki, które zrastają się dopiero po urodzeniu.", en: "I start out as two halves, which fuse only after birth." },
+      { type: "looks", pl: "Jestem największą kością czaszki.", en: "I’m the largest bone of the skull." },
+      { type: "where", pl: "Z kością skroniową łączą mnie dwa stawy, po jednym z każdej strony.", en: "Two joints connect me to the temporal bones, one on each side." },
+      { type: "job", pl: "To we mnie tkwią dolne zęby.", en: "I hold the lower teeth." }
+    ],
+    answer: { pl: "Żuchwa", en: "Mandible (lower jaw)", it: "Mandibola" },
+    options: ["maxilla", "zygomatic", "frontalbone"],
+    why: {
+      pl: "W stawie skroniowo-żuchwowym między kośćmi leży krążek z chrząstki włóknistej. Nerw zębodołowy dolny biegnie w kanale żuchwy i unerwia dolne zęby.",
+      en: "In the temporomandibular joint, a disc of fibrocartilage lies between the bones. The inferior alveolar nerve runs in the mandibular canal and supplies the lower teeth."
+    },
+    fact: {
+      it: "«Mandibola» viene dal latino «mandere», cioè «masticare». Buon appetito!",
+      pl: "„Mandibola” (żuchwa) pochodzi od łacińskiego „mandere”, czyli „żuć”. Smacznego!",
+      en: "“Mandibola” (mandible) comes from the Latin “mandere”, “to chew”. Enjoy your meal!"
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Mandible", url: NB + "NBK532292/" },
+      { for: "fact", name: "Treccani: mandibola", url: TR + "vocabolario/mandibola/" }
+    ]
+  },
+  {
+    id: "occipital", group: "bones",
+    title: { pl: "Tylne wyjście", en: "The Back Door" },
+    clues: [
+      { type: "where", pl: "Z kośćmi ciemieniowymi łączy mnie szew węgłowy.", en: "The lambdoid suture joins me to the parietal bones." },
+      { type: "where", pl: "Moje dwa kłykcie opierają się na pierwszym kręgu, czyli atlasie.", en: "My two condyles rest on the first vertebra, the atlas." },
+      { type: "looks", pl: "Mam otwór wielki, przez który przechodzi rdzeń przedłużony.", en: "I have a very large opening, and the medulla oblongata passes through it." },
+      { type: "where", pl: "Jestem najbardziej z tyłu ze wszystkich kości czaszki.", en: "I’m further back than any other bone of the skull." }
+    ],
+    answer: { pl: "Kość potyliczna", en: "Occipital bone", it: "Osso occipitale" },
+    options: ["parietal", "temporalbone", "frontalbone"],
+    why: {
+      pl: "Przez otwór wielki przechodzą też tętnice kręgowe. Obok, w kanale nerwu podjęzykowego, biegnie dwunasty nerw czaszkowy.",
+      en: "The vertebral arteries also pass through the foramen magnum. Close by, the twelfth cranial nerve runs through the hypoglossal canal."
+    },
+    fact: {
+      it: "«Nuca» viene dall’arabo «nukhā’», «midollo spinale». Anche Dante la usava ancora con questo significato.",
+      pl: "„Nuca” (kark) pochodzi od arabskiego „nukhā’”, czyli „rdzeń kręgowy”. Jeszcze Dante używał tego słowa w takim znaczeniu.",
+      en: "“Nuca” (nape) comes from the Arabic “nukhā’”, “spinal cord”. Dante still used the word with that meaning."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Occipital Bone", url: NB + "NBK541093/" },
+      { for: "fact", name: "Treccani: nuca", url: TR + "vocabolario/nuca/" }
+    ]
+  },
+  {
+    id: "sphenoid", group: "bones",
+    title: { pl: "Skrzydlata kość", en: "The Winged Bone" },
+    clues: [
+      { type: "looks", pl: "Mam dwie pary skrzydeł: większe i mniejsze.", en: "I have two pairs of wings: greater and lesser ones." },
+      { type: "where", pl: "Leżę w podstawie czaszki, pośrodku, pod skrzyżowaniem nerwów wzrokowych.", en: "I lie in the middle of the skull base, under the crossing of the optic nerves." },
+      { type: "looks", pl: "Noszę siodło tureckie, a w nim siedzi przysadka.", en: "I carry the sella turcica, a little saddle, and the pituitary gland sits in it." },
+      { type: "name", pl: "Moja nazwa pochodzi od klina.", en: "My name means “wedge-shaped”." }
+    ],
+    answer: { pl: "Kość klinowa", en: "Sphenoid bone", it: "Sfenoide" },
+    options: ["ethmoid", "temporalbone", "occipital"],
+    why: {
+      pl: "Kość klinowa współtworzy przedni i środkowy dół czaszki. Trzon kryje w środku zatokę klinową, wypełnioną powietrzem.",
+      en: "The sphenoid helps form the anterior and middle cranial fossae. Its body has an air-filled space inside, the sphenoid sinus."
+    },
+    fact: {
+      it: "«Sfenoide» viene dal greco e vuol dire «simile a un cuneo»: proprio come «kość klinowa» in polacco.",
+      pl: "„Sfenoide” pochodzi z greki i znaczy „podobna do klina”: zupełnie jak polska „kość klinowa”.",
+      en: "“Sfenoide” comes from Greek and means “like a wedge”: just like “kość klinowa” in Polish."
+    },
+    sources: [
+      { for: "case", name: "Treccani: sfenoide", url: TR + "vocabolario/sfenoide/" },
+      { for: "case", name: "StatPearls: Anatomy, Skull", url: NB + "NBK499834/" },
+      { for: "case", name: "StatPearls: Anatomy, Pituitary Gland", url: NB + "NBK551529/" },
+      { for: "fact", name: "Treccani: sfenoide", url: TR + "vocabolario/sfenoide/" }
+    ]
+  },
+  {
+    id: "biceps", group: "bones",
+    title: { pl: "Pokaż mięśnie!", en: "Show Me Your Muscles!" },
+    clues: [
+      { type: "where", pl: "Zaczynam się na łopatce, a kończę na kości promieniowej.", en: "I start on the shoulder blade and end on the radius." },
+      { type: "clinic", pl: "Unerwia mnie nerw mięśniowo-skórny.", en: "The musculocutaneous nerve supplies me." },
+      { type: "job", pl: "Odwracam przedramię, tak żeby dłoń patrzyła w górę.", en: "I turn the forearm so that the palm faces up." },
+      { type: "job", pl: "Zginam łokieć i mam dwie głowy.", en: "I bend the elbow, and I have two heads." }
+    ],
+    answer: { pl: "Dwugłowy ramienia (biceps)", en: "Biceps brachii", it: "Bicipite brachiale" },
+    options: ["triceps", "brachialis", "deltoid"],
+    why: {
+      pl: "Głowa krótka zaczyna się na wyrostku kruczym, a długa na guzku nadpanewkowym łopatki. Ruch dłonią do góry to supinacja, czyli odwracanie.",
+      en: "The short head starts on the coracoid process, and the long head on the supraglenoid tubercle of the shoulder blade. Turning the palm up is called supination."
+    },
+    fact: {
+      it: "«Bicipite» vuol dire «con due teste». Anche l’aquila a due teste degli stemmi si chiama «aquila bicipite».",
+      pl: "„Bicipite” znaczy „dwugłowy”. Dwugłowy orzeł z herbów to po włosku także „aquila bicipite”.",
+      en: "“Bicipite” means “two-headed”. The two-headed eagle on coats of arms is also called an “aquila bicipite”."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Upper Limb Muscles", url: NB + "NBK482410/" },
+      { for: "fact", name: "Treccani: bicipite", url: TR + "vocabolario/bicipite/" }
+    ]
+  },
+  {
+    id: "triceps", group: "bones",
+    title: { pl: "Ten z drugiej strony", en: "The One Round the Back" },
+    clues: [
+      { type: "clinic", pl: "Unerwia mnie nerw promieniowy.", en: "The radial nerve supplies me." },
+      { type: "where", pl: "Kończę się na wyrostku łokciowym kości łokciowej.", en: "I end on the olecranon, the tip of the ulna." },
+      { type: "job", pl: "Prostuję łokieć.", en: "I straighten the elbow." },
+      { type: "looks", pl: "Leżę z tyłu ramienia i mam trzy głowy.", en: "I’m at the back of the upper arm, and I have three heads." }
+    ],
+    answer: { pl: "Trójgłowy ramienia (triceps)", en: "Triceps brachii", it: "Tricipite brachiale" },
+    options: ["biceps", "brachialis", "deltoid"],
+    why: {
+      pl: "Głowa długa zaczyna się na łopatce, a boczna i przyśrodkowa na kości ramiennej: jedna nad bruzdą nerwu promieniowego, druga pod nią.",
+      en: "The long head starts on the shoulder blade. The lateral and medial heads start on the humerus: one above the radial groove, the other below it."
+    },
+    fact: {
+      it: "«Tricipite» vuol dire «con tre teste»: si dice anche di Cerbero, il cane mostruoso della mitologia.",
+      pl: "„Tricipite” znaczy „trójgłowy”: mówi się tak też o Cerberze, potwornym psie z mitologii.",
+      en: "“Tricipite” means “three-headed”: the word is also used for Cerberus, the monstrous dog of mythology."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Upper Limb Muscles", url: NB + "NBK482410/" },
+      { for: "fact", name: "Treccani: tricipite", url: TR + "vocabolario/tricipite/" }
+    ]
+  },
+  {
+    id: "deltoid", group: "bones",
+    title: { pl: "Grecka litera", en: "A Greek Letter" },
+    clues: [
+      { type: "looks", pl: "Mam trzy części: przednią, boczną i tylną.", en: "I have three parts: front, side and back." },
+      { type: "clinic", pl: "Unerwia mnie nerw pachowy.", en: "The axillary nerve supplies me." },
+      { type: "job", pl: "Unoszę ramię w bok, ale pierwszych 15 stopni nie umiem zacząć.", en: "I raise the arm sideways, but I can’t start the first 15 degrees." },
+      { type: "clinic", pl: "Nadaję barkowi okrągły kształt. Często to we mnie trafia szczepionka.", en: "I give the shoulder its round shape. Vaccines are often given into me." }
+    ],
+    answer: { pl: "Mięsień naramienny", en: "Deltoid", it: "Deltoide" },
+    options: ["biceps", "trapezius", "pectoralis"],
+    why: {
+      pl: "Mięsień naramienny zaczyna się na obojczyku i łopatce. Po uszkodzeniu nerwu pachowego słabnie odwodzenie i czucie na barku.",
+      en: "The deltoid starts on the collarbone and the shoulder blade. Damage to the axillary nerve weakens abduction and dulls sensation over the shoulder."
+    },
+    fact: {
+      it: "«Deltoide» vuol dire «a forma di delta», la lettera greca Δ. In geometria è anche il nome di un quadrilatero.",
+      pl: "„Deltoide” znaczy „w kształcie delty”, greckiej litery Δ. W geometrii tak samo nazywa się pewien czworokąt.",
+      en: "“Deltoide” means “shaped like a delta”, the Greek letter Δ. In geometry it’s also the name of a four-sided shape."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Deltoid Muscle", url: NB + "NBK537056/" },
+      { for: "fact", name: "Treccani: deltoide", url: TR + "vocabolario/deltoide/" }
+    ]
+  },
+  {
+    id: "quadriceps", group: "bones",
+    title: { pl: "Mistrz kopniaka", en: "The Kicker" },
+    clues: [
+      { type: "clinic", pl: "Unerwia mnie nerw udowy.", en: "The femoral nerve supplies me." },
+      { type: "looks", pl: "Składam się z czterech mięśni o wspólnym ścięgnie.", en: "I’m made of four muscles that share one tendon." },
+      { type: "where", pl: "Moje ścięgno dochodzi do rzepki.", en: "My tendon attaches to the kneecap." },
+      { type: "job", pl: "Leżę z przodu uda i prostuję kolano.", en: "I’m at the front of the thigh, and I straighten the knee." }
+    ],
+    answer: { pl: "Czworogłowy uda", en: "Quadriceps femoris", it: "Quadricipite femorale" },
+    options: ["hamstrings", "sartorius", "gastrocnemius"],
+    why: {
+      pl: "Te cztery mięśnie to prosty uda oraz obszerne: boczny, przyśrodkowy i pośredni. Od rzepki do piszczeli siłę przenosi więzadło rzepki.",
+      en: "The four muscles are rectus femoris and the three vasti: lateralis, medialis and intermedius. From the kneecap to the tibia, the patellar ligament passes on the pull."
+    },
+    fact: {
+      it: "«Rotula» viene dal latino e vuol dire «piccola ruota», per la sua forma.",
+      pl: "„Rotula” (rzepka) pochodzi z łaciny i znaczy „kółeczko”, od jej kształtu.",
+      en: "“Rotula” (kneecap) comes from Latin and means “little wheel”, because of its shape."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Femoral Muscles", url: NB + "NBK500008/" },
+      { for: "fact", name: "Treccani: rotula", url: TR + "vocabolario/rotula/" }
+    ]
+  },
+  {
+    id: "gastrocnemius", group: "bones",
+    title: { pl: "Na palcach", en: "On Tiptoe" },
+    clues: [
+      { type: "looks", pl: "Mam dwie głowy. Obie zaczynają się na kości udowej, tuż nad kolanem.", en: "I have two heads. Both start on the femur, just above the knee." },
+      { type: "job", pl: "Najmocniej pracuję przy gwałtownych ruchach, na przykład przy skoku.", en: "I work hardest in explosive movements, such as a jump." },
+      { type: "where", pl: "Wspólnie z mięśniem płaszczkowatym kończę się ścięgnem Achillesa.", en: "Together with the soleus, I end in the Achilles tendon." },
+      { type: "where", pl: "To mnie widać najlepiej, gdy napniesz łydkę.", en: "I’m the one you see best when you tense your calf." }
+    ],
+    answer: { pl: "Brzuchaty łydki", en: "Gastrocnemius", it: "Gastrocnemio" },
+    options: ["quadriceps", "hamstrings", "tibialisanterior"],
+    why: {
+      pl: "Razem z płaszczkowatym tworzy mięsień trójgłowy łydki, który zgina stopę podeszwowo. Płaszczkowaty pracuje dłużej i spokojniej, na przykład przy staniu.",
+      en: "Together with the soleus it forms the triceps surae, which points the foot down (plantarflexion). The soleus does the longer, steadier work, such as standing."
+    },
+    fact: {
+      it: "«Gastrocnemio» unisce due parole greche: «ventre» e «gamba». È la «pancia» della gamba!",
+      pl: "„Gastrocnemio” łączy dwa greckie słowa: „brzuch” i „noga”. To „brzuszek” nogi!",
+      en: "“Gastrocnemio” joins two Greek words: “belly” and “leg”. It’s the “tummy” of the leg!"
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Calf", url: NB + "NBK459362/" },
+      { for: "case", name: "StatPearls: Anatomy, Achilles Tendon", url: NB + "NBK499917/" },
+      { for: "fact", name: "Treccani: gastrocnemio", url: TR + "vocabolario/gastrocnemio/" }
+    ]
+  },
+  {
+    id: "sartorius", group: "bones",
+    title: { pl: "Rekordzista", en: "The Record Holder" },
+    clues: [
+      { type: "where", pl: "Zaczynam się na kolcu biodrowym przednim górnym, a kończę na piszczeli.", en: "I start on the anterior superior iliac spine and end on the tibia." },
+      { type: "job", pl: "Zginam i biodro, i kolano.", en: "I bend both the hip and the knee." },
+      { type: "looks", pl: "Biegnę na skos przez przód uda, jak wstążka.", en: "I run diagonally across the front of the thigh, like a ribbon." },
+      { type: "looks", pl: "Jestem najdłuższym mięśniem ciała.", en: "I’m the longest muscle in the body." }
+    ],
+    answer: { pl: "Mięsień krawiecki", en: "Sartorius", it: "Sartorio" },
+    options: ["quadriceps", "hamstrings", "gluteus"],
+    why: {
+      pl: "Mięsień krawiecki zgina, odwodzi i obraca udo na zewnątrz, a do tego zgina kolano. Wszystko naraz daje siad po turecku. Unerwia go nerw udowy.",
+      en: "Sartorius flexes, abducts and turns the thigh outwards, and it also bends the knee. Put together, that’s sitting cross-legged. The femoral nerve supplies it."
+    },
+    fact: {
+      it: "Il «sartorio» prende il nome dal sarto: permette la posizione tipica di chi cuce con la stoffa sulle gambe.",
+      pl: "„Sartorio” wziął nazwę od krawca („sarto”): pozwala usiąść tak, jak siada się do szycia, z materiałem na nogach.",
+      en: "The “sartorio” is named after the tailor (“sarto”): it allows the typical position for sewing with the cloth on your legs."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Femoral Muscles", url: NB + "NBK500008/" },
+      { for: "fact", name: "Treccani: sartorio", url: TR + "vocabolario/sartorio/" }
+    ]
+  },
+
+  /* ================ HEART, CIRCULATION, LIVER AND KIDNEYS =============== */
+  {
+    id: "aorta", group: "circulation",
+    title: { pl: "Autostrada", en: "The Motorway" },
+    clues: [
+      { type: "where", pl: "Na wysokości czwartego kręgu lędźwiowego dzielę się na dwoje.", en: "At the level of the fourth lumbar vertebra I split in two." },
+      { type: "job", pl: "Moje pierwsze gałęzie karmią samo serce.", en: "My first branches feed the heart itself." },
+      { type: "where", pl: "Wychodzę z lewej komory i zakręcam łukiem.", en: "I leave the left ventricle and curve round in an arch." },
+      { type: "looks", pl: "Jestem największym naczyniem krwionośnym w ciele.", en: "I’m the largest blood vessel in the body." }
+    ],
+    answer: { pl: "Aorta", en: "Aorta", it: "Aorta" },
+    options: ["pulmonaryartery", "venacava", "carotid"],
+    why: {
+      pl: "Od łuku aorty odchodzą kolejno: pień ramienno-głowowy, tętnica szyjna wspólna lewa i podobojczykowa lewa. Na dole aorta dzieli się na tętnice biodrowe wspólne.",
+      en: "Three vessels leave the arch in order: the brachiocephalic artery, the left common carotid and the left subclavian. At the bottom, the aorta divides into the common iliac arteries."
+    },
+    fact: {
+      it: "La parola «aorta» viene dal greco: deriva da un verbo che significa «sollevare».",
+      pl: "Słowo „aorta” pochodzi z greki: wywodzi się od czasownika „podnosić”.",
+      en: "The word “aorta” comes from Greek: it derives from a verb meaning “to lift”."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Heart Aorta", url: NB + "NBK538140/" },
+      { for: "fact", name: "Treccani: aorta", url: TR + "vocabolario/aorta/" }
+    ]
+  },
+  {
+    id: "pulmonaryartery", group: "circulation",
+    title: { pl: "Wyjątek od reguły", en: "The Exception to the Rule" },
+    clues: [
+      { type: "looks", pl: "Mój początek jest krótki i szeroki, a ciśnienie mam niskie.", en: "My first part is short and wide, and my pressure is low." },
+      { type: "where", pl: "Wychodzę z prawej komory.", en: "I leave the right ventricle." },
+      { type: "job", pl: "Niosę krew ubogą w tlen, choć nazwa każe myśleć inaczej.", en: "I carry blood that is low in oxygen, although my name suggests otherwise." },
+      { type: "job", pl: "Prowadzę krew z serca do płuc.", en: "I take blood from the heart to the lungs." }
+    ],
+    answer: { pl: "Tętnica płucna", en: "Pulmonary artery", it: "Arteria polmonare" },
+    options: ["aorta", "pulmonaryveins", "coronaries"],
+    why: {
+      pl: "Tętnica to naczynie, które prowadzi krew od serca, niezależnie od ilości tlenu. Gdy zatka ją skrzeplina, mówimy o zatorowości płucnej.",
+      en: "An artery is a vessel that carries blood away from the heart, however much oxygen it holds. When a clot blocks this one, it’s called a pulmonary embolism."
+    },
+    fact: {
+      it: "Realdo Colombo, chiamato a Roma nel 1548, insegnò alla Sapienza. Nel suo «De re anatomica» descrisse chiaramente la circolazione polmonare.",
+      pl: "Realdo Colombo, wezwany do Rzymu w 1548 roku, uczył na Sapienzy. W dziele „De re anatomica” jasno opisał krążenie płucne.",
+      en: "Realdo Colombo, called to Rome in 1548, taught at the Sapienza. In his “De re anatomica” he clearly described the pulmonary circulation."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Pulmonary Arteries", url: NB + "NBK534812/" },
+      { for: "fact", name: "Treccani: Realdo Colombo", url: TR + "enciclopedia/realdo-colombo" + BIO }
+    ]
+  },
+  {
+    id: "leftventricle", group: "circulation",
+    title: { pl: "Główna pompa", en: "The Main Pump" },
+    clues: [
+      { type: "looks", pl: "Nawet w spoczynku mój mięsień zabiera z krwi 70–80% tlenu.", en: "Even at rest, my muscle takes 70–80% of the oxygen from its blood." },
+      { type: "where", pl: "Wejścia pilnuje u mnie zastawka mitralna, a wyjścia aortalna.", en: "The mitral valve guards my entrance, and the aortic valve my exit." },
+      { type: "where", pl: "Krew dostaję z lewego przedsionka.", en: "I get my blood from the left atrium." },
+      { type: "job", pl: "Pompuję krew do całego ciała.", en: "I pump blood to the whole body." }
+    ],
+    answer: { pl: "Lewa komora serca", en: "Left ventricle", it: "Ventricolo sinistro" },
+    options: ["rightventricle", "leftatrium", "rightatrium"],
+    why: {
+      pl: "Droga krwi: żyły płucne, lewy przedsionek, zastawka mitralna, lewa komora, zastawka aortalna, aorta. Prawa komora pompuje krew tylko do płuc.",
+      en: "The path of the blood: pulmonary veins, left atrium, mitral valve, left ventricle, aortic valve, aorta. The right ventricle pumps blood only to the lungs."
+    },
+    fact: {
+      it: "Andrea Cesalpino sostenne, contro Galeno, che a spingere il sangue è il cuore, non il fegato.",
+      pl: "Andrea Cesalpino twierdził, wbrew Galenowi, że krew napędza serce, a nie wątroba.",
+      en: "Andrea Cesalpino argued, against Galen, that the heart drives the blood, not the liver."
+    },
+    sources: [
+      { for: "case", name: "Medical Terminology: Cardiovascular System (NCBI Bookshelf)", url: NB + "NBK607442/" },
+      { for: "case", name: "StatPearls: Cardiac Surgery (Anatomy)", url: NB + "NBK532935/" },
+      { for: "case", name: "StatPearls: Coronary Circulation", url: NB + "NBK482413/" },
+      { for: "fact", name: "Treccani: Andrea Cesalpino", url: TR + "enciclopedia/andrea-cesalpino" + BIO }
+    ]
+  },
+  {
+    id: "sanode", group: "circulation",
+    title: { pl: "Dyrygent", en: "The Conductor" },
+    clues: [
+      { type: "looks", pl: "Jestem małym półksiężycem o powierzchni kilku milimetrów kwadratowych.", en: "I’m a little crescent covering just a few square millimetres." },
+      { type: "job", pl: "W spoczynku wysyłam 60–100 sygnałów na minutę.", en: "At rest I send out 60 to 100 signals a minute." },
+      { type: "where", pl: "Siedzę w prawym przedsionku, przy ujściu żyły głównej górnej.", en: "I sit in the right atrium, where the superior vena cava opens." },
+      { type: "job", pl: "Jestem naturalnym rozrusznikiem serca.", en: "I’m the heart’s natural pacemaker." }
+    ],
+    answer: { pl: "Węzeł zatokowy", en: "Sinoatrial (SA) node", it: "Nodo senoatriale" },
+    options: ["avnode", "hisbundle", "purkinje"],
+    why: {
+      pl: "Jego komórki depolaryzują się same, bez rozkazu z mózgu. Układ przywspółczulny zwalnia ten rytm, a współczulny go przyspiesza.",
+      en: "Its cells depolarise on their own, without orders from the brain. Parasympathetic input slows the rhythm, and sympathetic input speeds it up."
+    },
+    fact: {
+      it: "In italiano il pacemaker si può chiamare anche «segnapassi»: quello che «segna il passo».",
+      pl: "Rozrusznik serca można po włosku nazwać także „segnapassi”: to ten, kto „wyznacza krok”.",
+      en: "In Italian, a pacemaker can also be called a “segnapassi”: the one who “sets the pace”."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Physiology, Sinoatrial Node", url: NB + "NBK459238/" },
+      { for: "fact", name: "Treccani: segnapassi", url: TR + "vocabolario/segnapassi/" }
+    ]
+  },
+  {
+    id: "coronaries", group: "circulation",
+    title: { pl: "Śniadanie dla szefa", en: "Breakfast for the Boss" },
+    clues: [
+      { type: "where", pl: "Odchodzimy od aorty tuż nad jej zastawką.", en: "We branch off the aorta just above its valve." },
+      { type: "job", pl: "Do lewej komory krew płynie nami głównie w rozkurczu.", en: "We fill the left ventricle’s own muscle with blood mostly during diastole." },
+      { type: "where", pl: "Biegniemy po powierzchni serca, a nasze gałązki wchodzą w głąb.", en: "We run over the surface of the heart, and our branches dive inside." },
+      { type: "job", pl: "Karmimy mięsień sercowy.", en: "We feed the heart muscle." }
+    ],
+    answer: { pl: "Tętnice wieńcowe", en: "Coronary arteries", it: "Arterie coronarie" },
+    options: ["carotid", "pulmonaryartery", "venacava"],
+    why: {
+      pl: "Podczas skurczu napięty mięsień lewej komory uciska swoje naczynia. Dlatego około 80% krwi dostaje w rozkurczu, gdy odpoczywa.",
+      en: "During systole, the tight muscle of the left ventricle squeezes its own vessels. That’s why it gets about 80% of its blood in diastole, while it rests."
+    },
+    fact: {
+      it: "Si chiamano «coronarie» perché circondano il cuore come una corona.",
+      pl: "Nazywają się „coronarie”, bo otaczają serce jak korona. Po polsku mamy podobnie: wieniec.",
+      en: "They’re called “coronarie” because they circle the heart like a crown."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Coronary Circulation", url: NB + "NBK482413/" },
+      { for: "case", name: "StatPearls: Anatomy, Heart Aorta", url: NB + "NBK538140/" },
+      { for: "fact", name: "Treccani: coronario", url: TR + "vocabolario/coronario/" }
+    ]
+  },
+  {
+    id: "portalvein", group: "circulation",
+    title: { pl: "Dostawa do fabryki", en: "Delivery to the Factory" },
+    clues: [
+      { type: "where", pl: "Tworzą mnie głównie żyła krezkowa górna i żyła śledzionowa.", en: "I’m formed mainly by the superior mesenteric vein and the splenic vein." },
+      { type: "job", pl: "Nie płynę prosto do serca: najpierw znów rozgałęziam się na drobne naczynia.", en: "I don’t go straight to the heart: first I branch into tiny vessels again." },
+      { type: "job", pl: "Niosę krew pełną składników odżywczych z jelit.", en: "I carry blood full of nutrients from the gut." },
+      { type: "job", pl: "Wątroba dostaje ode mnie około trzech czwartych swojej krwi.", en: "The liver gets about three quarters of its blood from me." }
+    ],
+    answer: { pl: "Żyła wrotna", en: "Portal vein", it: "Vena porta" },
+    options: ["venacava", "hepaticveins", "renalvein"],
+    why: {
+      pl: "Resztę krwi wątroba dostaje z tętnicy wątrobowej, bogatej w tlen. Oba strumienie łączą się w zatokach wątrobowych.",
+      en: "The rest of the liver’s blood comes from the hepatic artery, which is rich in oxygen. The two streams meet in the liver sinusoids."
+    },
+    fact: {
+      it: "La vena «porta» si chiama come la porta di casa. E «porta» vuol dire anche «trasporta»: infatti porta il sangue al fegato!",
+      pl: "Żyła „porta” nazywa się po włosku tak samo jak drzwi. A „porta” znaczy też „niesie”: i rzeczywiście niesie krew do wątroby!",
+      en: "The “porta” vein has the same name as a door in Italian. “Porta” also means “carries”: and it does carry blood to the liver!"
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Portal Venous System", url: NB + "NBK554589/" },
+      { for: "case", name: "StatPearls: Anatomy, Liver", url: NB + "NBK500014/" },
+      { for: "case", name: "StatPearls: Superior Mesenteric Vein", url: NB + "NBK545162/" },
+      { for: "fact", name: "Treccani: porta", url: TR + "vocabolario/porta1/" }
+    ]
+  },
+  {
+    id: "gallbladder", group: "circulation",
+    title: { pl: "Mały magazyn", en: "The Little Storeroom" },
+    clues: [
+      { type: "looks", pl: "Mam kształt gruszki i 7–10 cm długości.", en: "I’m shaped like a pear and 7 to 10 cm long." },
+      { type: "job", pl: "Kurczę się na rozkaz cholecystokininy, gdy zjesz coś tłustego.", en: "I contract on the orders of cholecystokinin, when you eat something fatty." },
+      { type: "clinic", pl: "Czasem robią się we mnie kamienie.", en: "Sometimes stones form inside me." },
+      { type: "job", pl: "Przechowuję i zagęszczam żółć.", en: "I store bile and make it more concentrated." }
+    ],
+    answer: { pl: "Pęcherzyk żółciowy", en: "Gallbladder", it: "Cistifellea (colecisti)" },
+    options: ["pancreas", "duodenum", "appendix"],
+    why: {
+      pl: "Żółć powstaje w wątrobie, a pęcherzyk tylko ją przechowuje: mieści 30–50 ml. Cholecystokinina kurczy go i jednocześnie rozluźnia zwieracz Oddiego.",
+      en: "Bile is made in the liver, and the gallbladder only stores it: it holds 30–50 ml. Cholecystokinin makes it contract and relaxes the sphincter of Oddi at the same time."
+    },
+    fact: {
+      it: "«Cistifellea» contiene la parola «fiele», cioè bile. Un proverbio dice: «Poco fiele fa amaro molto miele».",
+      pl: "W słowie „cistifellea” kryje się „fiele”, czyli żółć. Przysłowie mówi: „Odrobina żółci psuje mnóstwo miodu”.",
+      en: "“Cistifellea” contains the word “fiele”, bile. A proverb says: “A little bile makes a lot of honey bitter”."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Gallbladder", url: NB + "NBK459288/" },
+      { for: "fact", name: "Treccani: cistifellea", url: TR + "vocabolario/cistifellea/" },
+      { for: "fact", name: "Treccani: fiele", url: TR + "vocabolario/fiele/" }
+    ]
+  },
+  {
+    id: "nephron", group: "circulation",
+    title: { pl: "Najmniejszy pracownik", en: "The Smallest Worker" },
+    clues: [
+      { type: "where", pl: "Zaczynam się w korze, zanurzam się w rdzeniu i wracam do kory.", en: "I start in the cortex, dip into the medulla and come back to the cortex." },
+      { type: "looks", pl: "Jedna moja część wygląda jak spinka do włosów.", en: "One part of me looks like a hairpin." },
+      { type: "job", pl: "Najpierw filtruję krew, a potem odzyskuję to, co się jeszcze przyda.", en: "First I filter the blood, then I take back whatever is still useful." },
+      { type: "job", pl: "Jestem podstawową jednostką nerki.", en: "I’m the basic working unit of the kidney." }
+    ],
+    answer: { pl: "Nefron", en: "Nephron", it: "Nefrone" },
+    options: ["osteon", "alveolus", "liverlobule"],
+    why: {
+      pl: "Kolejne odcinki: kłębuszek, kanalik kręty bliższy, pętla Henlego, kanalik kręty dalszy. Dalej mocz spływa do cewki zbiorczej.",
+      en: "The parts in order: glomerulus, proximal convoluted tubule, loop of Henle, distal convoluted tubule. From there, urine drains into the collecting duct."
+    },
+    fact: {
+      it: "Nel 1666 Marcello Malpighi pubblicò a Bologna il «De viscerum structura»: uno dei trattati è dedicato ai reni.",
+      pl: "W 1666 roku Marcello Malpighi wydał w Bolonii „De viscerum structura”: jeden z traktatów poświęcił nerkom.",
+      en: "In 1666 Marcello Malpighi published “De viscerum structura” in Bologna: one of its treatises is about the kidneys."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Histology, Nephron", url: NB + "NBK554411/" },
+      { for: "fact", name: "Treccani: Marcello Malpighi", url: TR + "enciclopedia/marcello-malpighi" + BIO }
+    ]
+  },
+  {
+    id: "ureter", group: "circulation",
+    title: { pl: "Zjeżdżalnia", en: "The Slide" },
+    clues: [
+      { type: "looks", pl: "Jestem cienką rurką: mam tylko 3–4 mm średnicy.", en: "I’m a thin tube, only 3–4 mm across." },
+      { type: "where", pl: "Schodzę przed mięśniem lędźwiowym i krzyżuję naczynia biodrowe.", en: "I run down in front of the psoas muscle and cross the iliac vessels." },
+      { type: "clinic", pl: "Mam wąskie miejsca, w których lubią utknąć kamienie.", en: "I have narrow spots where stones like to get stuck." },
+      { type: "job", pl: "Prowadzę mocz z nerki do pęcherza.", en: "I carry urine from the kidney to the bladder." }
+    ],
+    answer: { pl: "Moczowód", en: "Ureter", it: "Uretere" },
+    options: ["urethra", "vasdeferens", "renalartery"],
+    why: {
+      pl: "Mocz nie tylko spływa: popycha go perystaltyka, czyli fale skurczów ściany. Nie myl moczowodu z cewką moczową, która wyprowadza mocz z pęcherza.",
+      en: "Urine doesn’t just run down: peristalsis, waves of contraction in the wall, pushes it along. Don’t confuse the ureter with the urethra, which carries urine out of the bladder."
+    },
+    fact: {
+      it: "In italiano «calcolo» è sia quello di matematica sia quello renale: entrambi vengono dal latino «calculus», «pietruzza».",
+      pl: "Po włosku „calcolo” to i rachunek w matematyce, i kamień nerkowy: oba słowa pochodzą od łacińskiego „calculus”, czyli „kamyczek”.",
+      en: "In Italian, “calcolo” is both a sum in maths and a kidney stone: both come from the Latin “calculus”, “little stone”."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Ureter", url: NB + "NBK532980/" },
+      { for: "fact", name: "Treccani: calcolo (matematica)", url: TR + "vocabolario/calcolo1/" },
+      { for: "fact", name: "Treccani: calcolo (medicina)", url: TR + "vocabolario/calcolo2/" }
+    ]
+  },
+
   /* ==================== CELLS, TISSUES, MOLECULES ==================== */
   {
     id: "haemoglobin", group: "basics",
@@ -531,6 +996,266 @@ window.DD.lab = [
       { for: "case", name: "OpenStax: Anatomy and Physiology of the Testicular Reproductive System", url: OS + "27-1-anatomy-and-physiology-of-the-testicular-reproductive-system" },
       { for: "fact", name: "Treccani: Enrico Sertoli", url: TR + "enciclopedia/enrico-sertoli" + BIO }
     ]
+  },
+
+  /* ============================== HISTOLOGY ============================= */
+  {
+    id: "platelets", group: "histology",
+    title: { pl: "Najmniejsi ratownicy", en: "The Smallest Rescuers" },
+    clues: [
+      { type: "looks", pl: "Powstajemy, gdy olbrzym ze szpiku kostnego rozpada się na kawałki.", en: "We form when a giant in the bone marrow breaks into pieces." },
+      { type: "looks", pl: "Nie mamy jądra i żyjemy zaledwie 7–10 dni.", en: "We have no nucleus and live for only 7 to 10 days." },
+      { type: "looks", pl: "Jesteśmy najmniejsze we krwi: mamy około 2 μm średnicy.", en: "We’re the smallest cells in the blood: about 2 μm across." },
+      { type: "job", pl: "Gdy się skaleczysz, sklejamy się i zatykamy dziurę w naczyniu.", en: "When you cut yourself, we stick together and plug the hole in the vessel." }
+    ],
+    answer: { pl: "Płytki krwi", en: "Platelets", it: "Piastrine" },
+    options: ["erythrocyte", "lymphocyte", "neutrophil"],
+    why: {
+      pl: "Olbrzym to megakariocyt: powiela swój materiał, ale się nie dzieli. Płytki nie mają jądra, mają za to ziarnistości, między innymi z ADP, serotoniną i wapniem.",
+      en: "The giant is the megakaryocyte: it duplicates its contents but doesn’t divide. Platelets have no nucleus, but they do have granules, some of them holding ADP, serotonin and calcium."
+    },
+    fact: {
+      it: "Nel 1883-84 Giulio Bizzozero pubblicò i suoi studi sulle piastrine: per lui erano il «terzo elemento morfologico» del sangue, dopo i globuli rossi e i bianchi.",
+      pl: "W latach 1883–84 Giulio Bizzozero opublikował prace o płytkach: były dla niego „trzecim elementem morfologicznym” krwi, po krwinkach czerwonych i białych.",
+      en: "In 1883–84 Giulio Bizzozero published his studies of platelets: to him they were the “third morphological element” of blood, after red and white cells."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Histology, Platelets", url: NB + "NBK557800/" },
+      { for: "fact", name: "Treccani: Giulio Bizzozero", url: TR + "enciclopedia/giulio-bizzozero" + BIO }
+    ]
+  },
+  {
+    id: "osteon", group: "histology",
+    title: { pl: "Jak słoje drzewa", en: "Like Tree Rings" },
+    clues: [
+      { type: "looks", pl: "Buduję się z cienkich blaszek ułożonych jedna w drugiej, jak słoje drzewa.", en: "I’m built of thin layers, one inside another, like the rings of a tree." },
+      { type: "looks", pl: "Środkiem biegnie kanał z naczyniami i nerwami.", en: "A canal with vessels and nerves runs through my middle." },
+      { type: "looks", pl: "W moich jamkach siedzą osteocyty, a łączą je cieniutkie kanaliki.", en: "Osteocytes sit in my little spaces, linked by very fine channels." },
+      { type: "name", pl: "Mój środkowy kanał nosi nazwisko Haversa.", en: "My central canal is named after Havers." }
+    ],
+    answer: { pl: "Osteon", en: "Osteon", it: "Osteone" },
+    options: ["trabecula", "hyaline", "tendon"],
+    why: {
+      pl: "Osteon to podstawowa jednostka budowy kości zbitej. Kanały Haversa biegną zwykle wzdłuż kości, a sąsiednie osteony łączą kanały Volkmanna.",
+      en: "The osteon is the basic building unit of compact bone. Haversian canals mostly run along the bone, and Volkmann canals connect neighbouring osteons."
+    },
+    fact: {
+      it: "In italiano «osso» ha due plurali: «gli ossi» e «le ossa». Quando si parla dello scheletro si dice «le ossa».",
+      pl: "Po włosku „osso” (kość) ma dwie liczby mnogie: „gli ossi” i „le ossa”. Gdy mowa o szkielecie, mówi się „le ossa”.",
+      en: "In Italian, “osso” (bone) has two plurals: “gli ossi” and “le ossa”. When you’re talking about the skeleton, it’s “le ossa”."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Histology, Bone", url: NB + "NBK541132/" },
+      { for: "case", name: "StatPearls: Anatomy, Bones", url: NB + "NBK537199/" },
+      { for: "case", name: "Treccani: osteone", url: TR + "vocabolario/osteone/" },
+      { for: "fact", name: "Treccani: osso", url: TR + "vocabolario/osso/" }
+    ]
+  },
+  {
+    id: "skeletalmuscle", group: "histology",
+    title: { pl: "Olbrzym w paski", en: "The Stripy Giant" },
+    clues: [
+      { type: "looks", pl: "Jestem jedną komórką, ale jąder mam wiele, wszystkie tuż przy błonie.", en: "I’m a single cell, but I have many nuclei, all of them close to the membrane." },
+      { type: "looks", pl: "Mam najwyżej 100 μm grubości, a długość liczę w centymetrach.", en: "I’m at most 100 μm thick, but my length is measured in centimetres." },
+      { type: "looks", pl: "Pod mikroskopem widać u mnie prążki: to równo ułożone sarkomery.", en: "Under the microscope I have stripes: neatly lined-up sarcomeres." },
+      { type: "job", pl: "Kurczę się, kiedy Ty tego chcesz, i poruszam Twoimi kośćmi.", en: "I contract when you want me to, and I move your bones." }
+    ],
+    answer: { pl: "Włókno mięśnia szkieletowego", en: "Skeletal muscle fibre", it: "Fibra muscolare scheletrica" },
+    options: ["cardiacmuscle", "smoothmuscle", "fibroblast"],
+    why: {
+      pl: "Skąd tyle jąder? Takie włókno powstaje z wielu zlanych ze sobą mioblastów. Mięśnie szkieletowe to około 40% masy ciała.",
+      en: "Why so many nuclei? Each fibre forms from many myoblasts fused together. Skeletal muscle makes up about 40% of body weight."
+    },
+    fact: {
+      it: "«Muscolo» viene dal latino «musculus», cioè «topolino»: certi movimenti dei muscoli ricordano un topo che guizza via.",
+      pl: "„Muscolo” (mięsień) pochodzi od łacińskiego „musculus”, czyli „myszka”: niektóre ruchy mięśni przypominają zmykającą mysz.",
+      en: "“Muscolo” (muscle) comes from the Latin “musculus”, “little mouse”: some muscle movements look like a mouse darting away."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Physiology, Skeletal Muscle", url: NB + "NBK537139/" },
+      { for: "case", name: "StatPearls: Histology, Muscle", url: NB + "NBK537195/" },
+      { for: "fact", name: "Treccani: muscolo", url: TR + "vocabolario/muscolo/" }
+    ]
+  },
+  {
+    id: "cardiacmuscle", group: "histology",
+    title: { pl: "Praca bez urlopu", en: "No Days Off" },
+    clues: [
+      { type: "looks", pl: "Rozgałęziam się i mam mnóstwo mitochondriów.", en: "I branch, and I’m packed with mitochondria." },
+      { type: "looks", pl: "Mam prążki, ale tylko jedno jądro, w samym środku.", en: "I have stripes, but only one nucleus, right in the centre." },
+      { type: "looks", pl: "Z sąsiadkami łączą mnie wstawki, widoczne jako poprzeczne linie.", en: "Intercalated discs join me to my neighbours. You see them as lines across me." },
+      { type: "job", pl: "Kurczę się bez Twojej woli, przy każdym uderzeniu serca.", en: "I contract without being told to, with every beat of your heart." }
+    ],
+    answer: { pl: "Komórka mięśnia sercowego", en: "Cardiac muscle cell", it: "Cardiomiocita" },
+    options: ["skeletalmuscle", "smoothmuscle", "neuron"],
+    why: {
+      pl: "We wstawkach są połączenia szczelinowe. Przez nie impuls przechodzi z komórki na komórkę, dlatego kurczą się razem. Desmosomy trzymają je mocno przy sobie.",
+      en: "Intercalated discs contain gap junctions. The impulse passes through them from cell to cell, so the cells contract together. Desmosomes hold them firmly to each other."
+    },
+    fact: {
+      it: "Il «De motu animalium» di Giovanni Alfonso Borelli uscì a Roma nel 1680-81: il cuore vi è descritto come una pompa muscolare.",
+      pl: "„De motu animalium” Giovanniego Alfonsa Borellego ukazało się w Rzymie w latach 1680–81: serce jest tam opisane jako pompa mięśniowa.",
+      en: "Giovanni Alfonso Borelli’s “De motu animalium” came out in Rome in 1680–81: it describes the heart as a muscular pump."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Physiology, Cardiac Muscle", url: NB + "NBK572070/" },
+      { for: "case", name: "StatPearls: Histology, Muscle", url: NB + "NBK537195/" },
+      { for: "fact", name: "Treccani: Giovanni Alfonso Borelli", url: TR + "enciclopedia/giovanni-alfonso-borelli" + BIO }
+    ]
+  },
+  {
+    id: "goblet", group: "histology",
+    title: { pl: "Mała, ale hojna", en: "Small but Generous" },
+    clues: [
+      { type: "where", pl: "Siedzę w nabłonku jelita, rozsiana między enterocytami.", en: "I sit in the lining of the gut, scattered among the enterocytes." },
+      { type: "where", pl: "Spotkasz mnie też w dużych drogach oddechowych.", en: "You’ll also find me in the large airways." },
+      { type: "job", pl: "Wydzielam śluz, który chroni sąsiednie komórki.", en: "I secrete mucus, which protects the cells around me." },
+      { type: "name", pl: "Nazwę zawdzięczam kształtowi: przypominam naczynie do picia.", en: "I’m named after my shape: I look like something you’d drink from." }
+    ],
+    answer: { pl: "Komórka kubkowa", en: "Goblet cell", it: "Cellula caliciforme" },
+    options: ["paneth", "parietalcell", "ciliatedcell"],
+    why: {
+      pl: "Kształt nadają jej ziarnistości wypełnione mucyną. We wrzodziejącym zapaleniu jelita grubego komórek kubkowych wyraźnie ubywa.",
+      en: "Its shape comes from granules filled with mucin. In ulcerative colitis, the number of goblet cells drops sharply."
+    },
+    fact: {
+      it: "«Caliciforme» vuol dire «a forma di calice». Pensaci al prossimo brindisi!",
+      pl: "„Caliciforme” znaczy „w kształcie kielicha”. Pomyśl o tym przy następnym toaście!",
+      en: "“Caliciforme” means “shaped like a goblet”. Think of it at your next toast!"
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Histology, Goblet Cells", url: NB + "NBK553208/" },
+      { for: "case", name: "StatPearls: Anatomy, Small Intestine", url: NB + "NBK459366/" },
+      { for: "fact", name: "Treccani: caliciforme", url: TR + "vocabolario/caliciforme/" }
+    ]
+  },
+  {
+    id: "hyaline", group: "histology",
+    title: { pl: "Gładka sztuka", en: "Smooth Operator" },
+    clues: [
+      { type: "looks", pl: "Nie mam naczyń krwionośnych ani nerwów. Składniki odżywcze docierają do mnie przez dyfuzję.", en: "I have no blood vessels and no nerves. My nutrients arrive by diffusion." },
+      { type: "looks", pl: "Moje komórki mieszkają w jamkach, a otacza je kolagen typu II.", en: "My cells live in little spaces, surrounded by type II collagen." },
+      { type: "looks", pl: "Jestem niebieskobiała i gładka w dotyku.", en: "I’m bluish white and smooth to the touch." },
+      { type: "where", pl: "Znajdziesz mnie w tchawicy, w nosie i w płytkach wzrostu kości.", en: "You’ll find me in the trachea, the nose and the growth plates of bones." }
+    ],
+    answer: { pl: "Chrząstka szklista", en: "Hyaline cartilage", it: "Cartilagine ialina" },
+    options: ["elasticcartilage", "fibrocartilage", "compactbone"],
+    why: {
+      pl: "To najczęstszy rodzaj chrząstki. Chrząstkę sprężystą znajdziesz w uchu i nagłośni, a włóknistą w krążkach międzykręgowych i łąkotkach.",
+      en: "It’s the most common kind of cartilage. Elastic cartilage is found in the ear and epiglottis, and fibrocartilage in the intervertebral discs and menisci."
+    },
+    fact: {
+      it: "«Ialino» viene dal greco «hýalos», «vetro»: questa cartilagine ha proprio un aspetto vitreo.",
+      pl: "„Ialino” (szklisty) pochodzi od greckiego „hýalos”, czyli „szkło”: ta chrząstka naprawdę wygląda jak szkło.",
+      en: "“Ialino” (hyaline) comes from the Greek “hýalos”, “glass”: this cartilage really does look glassy."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Cartilage", url: NB + "NBK532964/" },
+      { for: "fact", name: "Treccani: ialino", url: TR + "vocabolario/ialino/" }
+    ]
+  },
+  {
+    id: "neuron", group: "histology",
+    title: { pl: "Rozmowna komórka", en: "The Chatty Cell" },
+    clues: [
+      { type: "looks", pl: "Zwykle mam kilka krótkich wypustek i jedną długą.", en: "I usually have several short branches and one long one." },
+      { type: "looks", pl: "Ta długa bywa rekordowa: może mieć ponad metr.", en: "The long one can break records: it may be over a metre long." },
+      { type: "job", pl: "Krótkimi odbieram wiadomości, a długą wysyłam je dalej.", en: "I receive messages through the short ones and send them on through the long one." },
+      { type: "name", pl: "Moje wypustki to dendryty i akson.", en: "My branches are called dendrites and an axon." }
+    ],
+    answer: { pl: "Neuron", en: "Neuron", it: "Neurone" },
+    options: ["astrocyte", "oligodendrocyte", "schwann"],
+    why: {
+      pl: "Najdłuższe aksony biegną w nerwie kulszowym. Na końcu aksonu sygnał elektryczny zmienia się w chemiczny: uwalniają się neuroprzekaźniki.",
+      en: "The longest axons run in the sciatic nerve. At the end of the axon the electrical signal turns into a chemical one: neurotransmitters are released."
+    },
+    fact: {
+      it: "Nel 1873 Camillo Golgi mise a punto la «reazione nera», che colora le cellule nervose, in un piccolo laboratorio dentro un ospizio di Abbiategrasso.",
+      pl: "W 1873 roku Camillo Golgi opracował „czarną reakcję”, która barwi komórki nerwowe, w małym laboratorium w przytułku w Abbiategrasso.",
+      en: "In 1873 Camillo Golgi developed the “black reaction”, which stains nerve cells, in a small laboratory inside a hospice in Abbiategrasso."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Neuroanatomy, Neurons", url: NB + "NBK441977/" },
+      { for: "case", name: "StatPearls: Histology, Axon", url: NB + "NBK554388/" },
+      { for: "fact", name: "Treccani: Camillo Golgi", url: TR + "enciclopedia/camillo-golgi" + BIO }
+    ]
+  },
+  {
+    id: "epidermis", group: "histology",
+    title: { pl: "Na pierwszej linii", en: "On the Front Line" },
+    clues: [
+      { type: "looks", pl: "Nowe komórki powstają u mnie na samym dole i wędrują ku górze.", en: "My new cells are born at the very bottom and travel upwards." },
+      { type: "looks", pl: "Po drodze tracą jądra, a na wierzchu są już martwe i pełne keratyny.", en: "On the way they lose their nuclei, and at the top they are dead and full of keratin." },
+      { type: "looks", pl: "Jestem nabłonkiem wielowarstwowym płaskim. Na dłoniach i stopach mam o jedną warstwę więcej.", en: "I’m a stratified squamous epithelium. On the palms and soles I have one extra layer." },
+      { type: "where", pl: "Jestem najbardziej zewnętrzną częścią skóry.", en: "I’m the outermost part of the skin." }
+    ],
+    answer: { pl: "Naskórek", en: "Epidermis", it: "Epidermide" },
+    options: ["dermis", "hypodermis", "urothelium"],
+    why: {
+      pl: "Warstwy od dołu: podstawna, kolczysta, ziarnista, jasna (tylko na dłoniach i stopach) i rogowa. W podstawnej siedzą melanocyty, które przekazują melaninę keratynocytom.",
+      en: "The layers from the bottom up: basale, spinosum, granulosum, lucidum (only on palms and soles) and corneum. The basal layer holds the melanocytes, which pass melanin on to keratinocytes."
+    },
+    fact: {
+      it: "Lo strato spinoso dell’epidermide è detto anche «strato malpighiano», dal nome di Marcello Malpighi.",
+      pl: "Warstwę kolczystą naskórka nazywa się po włosku także „strato malpighiano”, od nazwiska Marcella Malpighiego.",
+      en: "In Italian, the spinous layer of the epidermis is also called “strato malpighiano”, after Marcello Malpighi."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Histology, Skin", url: NB + "NBK537325/" },
+      { for: "case", name: "StatPearls: Anatomy, Skin, Epidermis", url: NB + "NBK470464/" },
+      { for: "fact", name: "Treccani: malpighiano", url: TR + "vocabolario/malpighiano/" }
+    ]
+  },
+  {
+    id: "glomerulus", group: "histology",
+    title: { pl: "Wybredne sitko", en: "The Picky Sieve" },
+    clues: [
+      { type: "where", pl: "W każdym z dwóch bliźniaczych narządów jest nas około miliona, i to tylko w korze.", en: "There are about a million of us in each of a pair of organs, and only in the cortex." },
+      { type: "looks", pl: "Otulają mnie podocyty, komórki z wypustkami jak stopki.", en: "I’m wrapped in podocytes, cells with little foot-like processes." },
+      { type: "job", pl: "Przepuszczam wodę, jony i glukozę, ale zatrzymuję albuminę.", en: "I let water, ions and glucose through, but I hold back albumin." },
+      { type: "looks", pl: "Jestem motkiem naczyń włosowatych w torebce Bowmana.", en: "I’m a tuft of capillaries inside Bowman’s capsule." }
+    ],
+    answer: { pl: "Kłębuszek nerkowy", en: "Glomerulus (kidney)", it: "Glomerulo renale" },
+    options: ["henle", "collectingduct", "proximaltubule"],
+    why: {
+      pl: "Sitko ma trzy warstwy: śródbłonek naczyń, błonę podstawną i podocyty. Gdy podocyty zawodzą, białko ucieka do moczu.",
+      en: "The sieve has three layers: the capillary endothelium, the basement membrane and the podocytes. When the podocytes fail, protein escapes into the urine."
+    },
+    fact: {
+      it: "«Glomerulo» viene dal latino «glomus», «gomitolo»: è un piccolo gomitolo di capillari.",
+      pl: "„Glomerulo” pochodzi od łacińskiego „glomus”, czyli „kłębek”: to mały kłębek naczyń włosowatych.",
+      en: "“Glomerulo” comes from the Latin “glomus”, “ball of yarn”: it’s a little ball of capillaries."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Histology, Kidney and Glomerulus", url: NB + "NBK554544/" },
+      { for: "fact", name: "Treccani: glomerulo", url: TR + "vocabolario/glomerulo/" }
+    ]
+  },
+  {
+    id: "villi", group: "histology",
+    title: { pl: "Aksamitny dywan", en: "The Velvet Carpet" },
+    clues: [
+      { type: "looks", pl: "W każdym z nas biegną naczynia krwionośne i chłonne.", en: "Blood vessels and lymphatic vessels run inside each of us." },
+      { type: "looks", pl: "Okrywające nas komórki powstają w pobliskich kryptach i żyją tylko 3–5 dni.", en: "The cells that cover us are born in the crypts nearby and last only 3 to 5 days." },
+      { type: "job", pl: "Powiększamy powierzchnię, żeby wchłonęło się jak najwięcej.", en: "We enlarge the surface so that as much as possible is absorbed." },
+      { type: "where", pl: "Jesteśmy drobnymi wypustkami błony śluzowej jelita cienkiego.", en: "We’re tiny projections of the lining of the small intestine." }
+    ],
+    answer: { pl: "Kosmki jelitowe", en: "Intestinal villi", it: "Villi intestinali" },
+    options: ["microvilli", "crypts", "cilia"],
+    why: {
+      pl: "Aminokwasy trafiają do krwi, a tłuszcze do naczyń chłonnych. Nie myl kosmków z mikrokosmkami: te drugie są na powierzchni pojedynczych enterocytów.",
+      en: "Amino acids go into the blood, and fats into the lymphatic vessels. Don’t confuse villi with microvilli: those sit on the surface of single enterocytes."
+    },
+    fact: {
+      it: "Il 23 luglio 1622 Gaspare Aselli cercava dei nervi in un cane che aveva appena mangiato. Trovò invece i vasi chiliferi, pieni di un liquido «simile al latte».",
+      pl: "23 lipca 1622 roku Gaspare Aselli szukał nerwów u psa, który dopiero co zjadł. Znalazł za to naczynia mleczowe, pełne płynu „podobnego do mleka”.",
+      en: "On 23 July 1622 Gaspare Aselli was looking for nerves in a dog that had just eaten. Instead he found the lacteal vessels, full of a “milk-like” fluid."
+    },
+    sources: [
+      { for: "case", name: "StatPearls: Anatomy, Small Intestine", url: NB + "NBK459366/" },
+      { for: "case", name: "StatPearls: Physiology, Nutrient Absorption", url: NB + "NBK597379/" },
+      { for: "fact", name: "Treccani: Gaspare Aselli", url: TR + "enciclopedia/gaspare-aselli" + BIO }
+    ]
   }
 ];
 
@@ -553,7 +1278,6 @@ window.DD.terms = {
   femoralnerve: ["Nerw udowy", "Femoral nerve"],
   ulnarnerve: ["Nerw łokciowy", "Ulnar nerve"],
   vagus: ["Nerw błędny", "Vagus nerve"],
-  ureter: ["Moczowód", "Ureter"],
   cervix: ["Szyjka macicy", "Cervix"],
   vasdeferens: ["Nasieniowód", "Vas deferens"],
   tricuspid: ["Zastawka trójdzielna", "Tricuspid valve"],
@@ -587,6 +1311,59 @@ window.DD.terms = {
   hairfollicle: ["Splot mieszka włosowego", "Hair follicle plexus"],
   leydig: ["Komórka Leydiga", "Leydig cell"],
   spermatogonium: ["Spermatogonium", "Spermatogonium"],
-  smoothmuscle: ["Komórka mięśni gładkich", "Smooth muscle cell"]
+  smoothmuscle: ["Komórka mięśni gładkich", "Smooth muscle cell"],
+  maxilla: ["Szczęka", "Maxilla (upper jaw)"],
+  zygomatic: ["Kość jarzmowa", "Zygomatic bone"],
+  frontalbone: ["Kość czołowa", "Frontal bone"],
+  parietal: ["Kość ciemieniowa", "Parietal bone"],
+  temporalbone: ["Kość skroniowa", "Temporal bone"],
+  ethmoid: ["Kość sitowa", "Ethmoid bone"],
+  brachialis: ["Mięsień ramienny", "Brachialis"],
+  trapezius: ["Mięsień czworoboczny", "Trapezius"],
+  pectoralis: ["Mięsień piersiowy większy", "Pectoralis major"],
+  hamstrings: ["Mięśnie kulszowo-goleniowe", "Hamstrings"],
+  tibialisanterior: ["Piszczelowy przedni", "Tibialis anterior"],
+  gluteus: ["Pośladkowy wielki", "Gluteus maximus"],
+  venacava: ["Żyła główna dolna", "Inferior vena cava"],
+  carotid: ["Tętnica szyjna wspólna", "Common carotid artery"],
+  pulmonaryveins: ["Żyły płucne", "Pulmonary veins"],
+  hepaticveins: ["Żyły wątrobowe", "Hepatic veins"],
+  renalvein: ["Żyła nerkowa", "Renal vein"],
+  renalartery: ["Tętnica nerkowa", "Renal artery"],
+  rightventricle: ["Prawa komora serca", "Right ventricle"],
+  leftatrium: ["Lewy przedsionek", "Left atrium"],
+  rightatrium: ["Prawy przedsionek", "Right atrium"],
+  avnode: ["Węzeł przedsionkowo-komorowy", "Atrioventricular (AV) node"],
+  hisbundle: ["Pęczek Hisa", "Bundle of His"],
+  purkinje: ["Włókna Purkiniego", "Purkinje fibres"],
+  duodenum: ["Dwunastnica", "Duodenum"],
+  appendix: ["Wyrostek robaczkowy", "Appendix"],
+  alveolus: ["Pęcherzyk płucny", "Alveolus"],
+  liverlobule: ["Zrazik wątroby", "Liver lobule"],
+  urethra: ["Cewka moczowa", "Urethra"],
+  erythrocyte: ["Krwinki czerwone", "Red blood cells"],
+  lymphocyte: ["Limfocyty", "Lymphocytes"],
+  neutrophil: ["Neutrofile", "Neutrophils"],
+  trabecula: ["Beleczka kostna", "Bone trabecula"],
+  tendon: ["Ścięgno", "Tendon"],
+  fibroblast: ["Fibroblast", "Fibroblast"],
+  paneth: ["Komórka Panetha", "Paneth cell"],
+  parietalcell: ["Komórka okładzinowa żołądka", "Parietal cell of the stomach"],
+  ciliatedcell: ["Komórka urzęsiona", "Ciliated cell"],
+  elasticcartilage: ["Chrząstka sprężysta", "Elastic cartilage"],
+  fibrocartilage: ["Chrząstka włóknista", "Fibrocartilage"],
+  compactbone: ["Kość zbita", "Compact bone"],
+  astrocyte: ["Astrocyt", "Astrocyte"],
+  oligodendrocyte: ["Oligo\u00ADdendrocyt", "Oligo\u00ADdendrocyte"],
+  schwann: ["Komórka Schwanna", "Schwann cell"],
+  dermis: ["Skóra właściwa", "Dermis"],
+  hypodermis: ["Tkanka podskórna", "Subcutaneous tissue"],
+  urothelium: ["Nabłonek przejściowy", "Transitional epithelium"],
+  henle: ["Pętla Henlego", "Loop of Henle"],
+  collectingduct: ["Cewka zbiorcza", "Collecting duct"],
+  proximaltubule: ["Kanalik kręty bliższy", "Proximal convoluted tubule"],
+  microvilli: ["Mikrokosmki", "Microvilli"],
+  crypts: ["Krypty jelitowe", "Intestinal crypts"],
+  cilia: ["Rzęski", "Cilia"]
 };
 })();
