@@ -217,6 +217,24 @@ button { cursor: pointer; touch-action: manipulation; }
 .card.src { padding-block: 8px; }
 .stack { display: grid; gap: 14px; }
 
+/* ---------- gingerbread lab ---------- */
+.labcard { background: #8a4b1f; margin: 4px 0 18px; }
+.labcard svg { width: 66px; }
+.labcard .count { display: block; margin-top: 4px; color: var(--gold); font: 800 19px/1.2 var(--display); }
+.lab-count { font: 800 24px/1.2 var(--display); color: var(--gold); margin: 14px 0 0; }
+.tray-title { font-size: 23px; margin: 16px 0 10px; }
+.tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.man { min-width: 0; padding: 12px 4px 10px; border: 0; border-radius: 18px; background: var(--wine-soft); color: var(--snow); }
+.man svg { display: block; width: 62px; margin: 0 auto 6px; }
+.man span { display: block; font: 600 15px/1.25 var(--body); overflow-wrap: break-word; }
+.man.done { background: var(--pine); }
+.man.next { box-shadow: 0 0 0 3px var(--gold); }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.answers .btn { min-height: 66px; padding-inline: 10px; min-width: 0; font-size: 17px; line-height: 1.2; overflow-wrap: break-word; }
+.answers .btn:disabled { background: #6d3a4b; color: #f0c5ce; box-shadow: none; text-decoration: line-through; cursor: default; }
+
+@media (max-width: 350px) { .answers { grid-template-columns: 1fr; } .man span { font-size: 13px; } }
+
 /* ---------- family duel ---------- */
 .players { display: grid; gap: 10px; margin: 18px 0; }
 .player { display: grid; grid-template-columns: 1fr 44px; gap: 8px; padding: 14px; border-radius: 18px; background: var(--snow); color: var(--ink); }

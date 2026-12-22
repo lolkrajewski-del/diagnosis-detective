@@ -13,7 +13,7 @@ const T = {
     tree: "Choinka spraw", back: "← Choinka", quit: "← Wyjdź", sound: "Dźwięk", settings: "Ustawienia",
     giftFor: `Prezent dla ${D.gift.name === "Zosia" ? "Zosi" : D.gift.name}`, giftTap: "Stuknij, żeby rozpakować",
     hello: [
-      `Cześć, ${voc}! Jestem Dottor Panettone. Rozwiąż 12 spraw i ubierz moją choinkę!`,
+      `Cześć, ${voc}! Jestem Dottor Panettone. Rozgrzej się przy piernikach, a potem rozwiąż 12 spraw i ubierz choinkę!`,
       "Pięknie idzie! Wybierz kolejną bombkę.",
       "Choinka już się błyszczy. Mój lukier też!",
       "Jeszcze tylko trochę i zapali się gwiazda…",
@@ -22,11 +22,16 @@ const T = {
     ranks: ["Świeżynka w kitlu", "Tropicielka objawów", "Inspektorka Stetoskop", "Komisarz Diagnoza", "Legenda diagnostyki"],
     toNext: n => `Jeszcze ${n} pkt do kolejnej rangi`, topRank: "Najwyższa ranga. Czapki z głów!",
     pts: "pkt", streak: n => `Seria: ${n}`, best: n => `Najlepsza seria: ${n}`,
+    lab: "Piernikowe laboratorium", labSub: "Anatomia i pierwszy rok. Zawsze 4 odpowiedzi do wyboru.", labBack: "← Pierniki", labQ: "Czym jestem?",
+    labHello: ["Zgadnij, kto ukrywa się w pierniku! Im mniej wskazówek, tym więcej punktów.", "Pachnie świetnie! Bierz następny.", "Taca prawie pełna. Uczelnia może się schować!", "Wszystkie pierniki polukrowane! Anatomia zjedzona na śniadanie."],
+    trays: { anatomy: "Anatomia", basics: "Komórki, tkanki, cząsteczki" }, labNo: n => `Piernik ${n}`, labRight: "Zgadza się!", labNext: "Następny piernik", labAll: "Wróć do pierników",
+    labWrong: ["Nie tym razem! Masz za to nową wskazówkę.", "Blisko, ale to nie to. Czytaj dalej.", "Pudło! Skreślamy i szukamy dalej."], labLast: "Nie to! Została już krótsza lista.",
+    labPraise: ["Od pierwszej wskazówki! Profesorka anatomii!", "Pięknie, dwie wskazówki wystarczyły.", "Brawo, elegancko wydedukowane!", "Jest! Teraz już na pewno zapamiętasz."], labQuestion: "pytanie",
     duel: "Pojedynek rodzinny", duelSub: "Jeden telefon, 6 osobnych spraw. Czy lekarze mają szansę?", duelGo: "Wróć do pojedynku",
     disclaimer: "To zabawa, nie porada medyczna. Pacjenci są zmyśleni.",
     starLocked: n => `Gwiazda zapali się, gdy zawiśnie wszystkich 12 bombek. Brakuje: ${n}.`,
     caseNo: n => `Sprawa ${n}`, worth: "punktów", clue: n => `Wskazówka ${n}`, openClue: n => `Otwórz wskazówkę ${n}`,
-    types: { symptoms: "Objawy", history: "Wywiad", exam: "Badanie", tests: "Wyniki", twist: "Zwrot akcji" },
+    types: { symptoms: "Objawy", history: "Wywiad", exam: "Badanie", tests: "Wyniki", twist: "Zwrot akcji", where: "Gdzie?", looks: "Jak wyglądam?", job: "Co robię?", clinic: "Z kliniki", name: "Nazwa" },
     guess: "Wiem, co to jest!", hint: "Pomóż mi, Dottore: 4 opcje (−100)", hintAgain: "Pokaż 4 opcje",
     think: ["Hmm, ciekawe. Co ci to przypomina?", "Notuję, notuję… Masz już podejrzanego?", "Teraz robi się gorąco. Jak świeża pizza.", "Oj, trop jest wyraźny!", "Mam wrażenie, że już wiesz…", "Ostatnia wskazówka! Teraz albo nigdy."],
     wrong: ["Mamma mia, to nie to! Masz za to nową wskazówkę.", "Dobry trop, zła choroba. Patrz dalej.", "Pudło! Nawet Sherlock się mylił.", "Nie tym razem. Rodzynki do góry!"],
@@ -48,14 +53,14 @@ const T = {
     famRight: n => `${n} ma rację!`, famNobody: "Tym razem wygrała choroba", famWrong: n => `${n}: pudło! −50`, famNext: "Kolejna sprawa", famEnd: "Zobacz podium",
     podium: n => `Wygrywa ${n}!`, tie: "Remis!", again: "Zagraj jeszcze raz", famSay: "Dla zwycięzcy największy kawałek panettone.",
     quitQ: "Zakończyć ten pojedynek? Wynik przepadnie.", quitYes: "Zakończ pojedynek", quitNo: "Gramy dalej",
-    reset: "Zacznij grę od nowa", resetQ: "To usunie wszystkie bombki i punkty z tego urządzenia. Nie da się tego cofnąć.", resetYes: "Usuń postępy", cancel: "Anuluj",
+    reset: "Zacznij grę od nowa", resetQ: "To usunie wszystkie bombki, pierniki i punkty z tego urządzenia. Nie da się tego cofnąć.", resetYes: "Usuń postępy", cancel: "Anuluj",
     soundOn: "Dźwięk: włączony", soundOff: "Dźwięk: wyłączony", saveTip: "Postępy zapisują się tylko na tym urządzeniu."
   },
   en: {
     tree: "The Case Tree", back: "← Tree", quit: "← Leave", sound: "Sound", settings: "Settings",
     giftFor: `A gift for ${D.gift.name}`, giftTap: "Tap to unwrap",
     hello: [
-      `Hi, ${D.gift.name}! I’m Dottor Panettone. Solve 12 cases and decorate my tree!`,
+      `Hi, ${D.gift.name}! I’m Dottor Panettone. Warm up with the gingerbread, then solve 12 cases and decorate my tree!`,
       "Going beautifully! Pick your next ornament.",
       "The tree is starting to shine. So is my icing!",
       "Just a little more and the star will light up…",
@@ -64,11 +69,16 @@ const T = {
     ranks: ["Rookie in a White Coat", "Symptom Sleuth", "Inspector Stethoscope", "Chief Diagnosis Detective", "Diagnosis Legend"],
     toNext: n => `${n} pts to the next rank`, topRank: "Top rank. Hats off!",
     pts: "pts", streak: n => `Streak: ${n}`, best: n => `Best streak: ${n}`,
+    lab: "The Gingerbread Lab", labSub: "Anatomy and first year. Always 4 answers to choose from.", labBack: "← Gingerbread", labQ: "What am I?",
+    labHello: ["Guess who’s hiding in the gingerbread! Fewer clues means more points.", "Smells wonderful! Take the next one.", "The tray is almost full. Lectures can’t compete!", "Every gingerbread is iced! You had anatomy for breakfast."],
+    trays: { anatomy: "Anatomy", basics: "Cells, tissues, molecules" }, labNo: n => `Gingerbread ${n}`, labRight: "That’s it!", labNext: "Next gingerbread", labAll: "Back to the gingerbread",
+    labWrong: ["Not this time! But you get a new clue.", "Close, but no. Read on.", "Missed! Cross it out and keep looking."], labLast: "Not that one! The list just got shorter.",
+    labPraise: ["From the very first clue! Professor of anatomy!", "Lovely, two clues were enough.", "Bravo, elegantly deduced!", "Got it! Now you’ll remember it for good."], labQuestion: "the question",
     duel: "Family duel", duelSub: "One phone, 6 separate cases. Do the doctors stand a chance?", duelGo: "Back to the duel",
     disclaimer: "This is a game, not medical advice. The patients are invented.",
     starLocked: n => `The star lights up when all 12 ornaments are hanging. Still missing: ${n}.`,
     caseNo: n => `Case ${n}`, worth: "points", clue: n => `Clue ${n}`, openClue: n => `Open clue ${n}`,
-    types: { symptoms: "Symptoms", history: "History", exam: "Examination", tests: "Test results", twist: "The twist" },
+    types: { symptoms: "Symptoms", history: "History", exam: "Examination", tests: "Test results", twist: "The twist", where: "Where?", looks: "How do I look?", job: "What do I do?", clinic: "In the clinic", name: "My name" },
     guess: "I know what it is!", hint: "Help me, Dottore: 4 options (−100)", hintAgain: "Show the 4 options",
     think: ["Hmm, interesting. What does it remind you of?", "Taking notes… Do you have a suspect yet?", "It’s heating up. Like a fresh pizza.", "Ooh, the trail is getting clear!", "I have a feeling you already know…", "Last clue! It’s now or never."],
     wrong: ["Mamma mia, not that one! But you get a new clue.", "Good trail, wrong disease. Keep looking.", "Missed! Even Sherlock got it wrong sometimes.", "Not this time. Raisins up!"],
@@ -90,16 +100,16 @@ const T = {
     famRight: n => `${n} is right!`, famNobody: "The disease won this round", famWrong: n => `${n}: missed! −50`, famNext: "Next case", famEnd: "See the podium",
     podium: n => `${n} wins!`, tie: "It’s a tie!", again: "Play again", famSay: "The winner gets the biggest slice of panettone.",
     quitQ: "End this duel? The score will be lost.", quitYes: "End the duel", quitNo: "Keep playing",
-    reset: "Start the game over", resetQ: "This deletes every ornament and all points from this device. It can’t be undone.", resetYes: "Delete progress", cancel: "Cancel",
+    reset: "Start the game over", resetQ: "This deletes every ornament, all the gingerbread and all points from this device. It can’t be undone.", resetYes: "Delete progress", cancel: "Cancel",
     soundOn: "Sound: on", soundOff: "Sound: off", saveTip: "Progress is saved on this device only."
   }
 };
-const ICON = { symptoms: "🤒", history: "💬", exam: "🩺", tests: "🧪", twist: "🕵️" };
+const ICON = { symptoms: "🤒", history: "💬", exam: "🩺", tests: "🧪", twist: "🕵️", where: "📍", looks: "👀", job: "⚙️", clinic: "🩺", name: "🏷️" };
 const RANKS = [0, 1200, 2800, 4400, 5800];
 
 /* ------------------------------------------------------------------ saved progress */
 const KEY = "diagnosis-detective-v1";
-const fresh = () => ({ lang: "pl", sound: true, unwrapped: false, cases: {}, play: {}, streak: 0, best: 0, family: null });
+const fresh = () => ({ lang: "pl", sound: true, unwrapped: false, cases: {}, play: {}, lab: {}, labPlay: {}, streak: 0, best: 0, family: null });
 let S = fresh();
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* unreadable save: start fresh */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: play without saving */ } };
@@ -168,22 +178,30 @@ const SPOTS = [[58, 340], [133, 354], [207, 354], [282, 338], [85, 258], [170, 2
 const giftSvg = `<svg viewBox="0 0 240 230" aria-hidden="true"><g class="box"><rect x="28" y="92" width="184" height="130" rx="12" fill="#2b9470"/><rect x="104" y="92" width="32" height="130" fill="#ffc94a"/>
   <g fill="#fff9f1" opacity=".55"><circle cx="58" cy="124" r="5"/><circle cx="82" cy="160" r="5"/><circle cx="55" cy="194" r="5"/><circle cx="160" cy="126" r="5"/><circle cx="186" cy="162" r="5"/><circle cx="160" cy="196" r="5"/></g>
   <g class="lid"><rect x="16" y="66" width="208" height="38" rx="11" fill="#1d6f54"/><rect x="102" y="66" width="36" height="38" fill="#ffc94a"/><path d="M120 66C80 66 56 20 86 14c22-4 34 26 34 52 0-26 12-56 34-52 30 6 6 52-34 52z" fill="#ffc94a" stroke="#e0a01c" stroke-width="4" stroke-linejoin="round"/></g></g></svg>`;
+const manSvg = iced => `<svg viewBox="0 0 80 84" aria-hidden="true"><path d="M40 4a17 17 0 0113 28q2 3 6 3h10a8 8 0 010 16H58q-1 7 3 12l5 8a7.500 7.500 0 01-13 8L40 63 27 79a7.500 7.500 0 01-13-8l5-8q4-5 3-12H11a8 8 0 010-16h10q4 0 6-3A17 17 0 0140 4z" fill="${iced ? "#d99a55" : "#b9763a"}" stroke="${iced ? "#fff9f1" : "#e2ad74"}" stroke-width="3" stroke-linejoin="round" ${iced ? "" : 'stroke-dasharray="5 4"'}/>
+  <circle cx="34" cy="19" r="2.600" fill="#3a0a1c"/><circle cx="46" cy="19" r="2.600" fill="#3a0a1c"/><path d="${iced ? "M33 25q7 7 14 0" : "M35 27h10"}" fill="none" stroke="#3a0a1c" stroke-width="2.600" stroke-linecap="round"/>${iced ? '<circle cx="40" cy="41" r="3.400" fill="#d6334c"/><circle cx="40" cy="52" r="3.400" fill="#1d6f54"/><path d="M8 39v8M72 39v8M18 68l8 5M62 68l-8 5" stroke="#fff9f1" stroke-width="3" stroke-linecap="round"/>' : ""}</svg>`;
 const duelSvg = `<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M6 6h32a5 5 0 015 5v18a5 5 0 01-5 5H22L11 43v-9H6a5 5 0 01-5-5V11a5 5 0 015-5z" fill="#ffc94a"/><path d="M42 20h32a5 5 0 015 5v18a5 5 0 01-5 5h-4v10L59 48H42a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#ff95a3" stroke="#1d6f54" stroke-width="3"/><path d="M22 12v11M22 28v.5" stroke="#3a0a1c" stroke-width="4.5" stroke-linecap="round"/><path d="M53 30q0-5 5-5t5 4.5q0 3-5 5M58 41v.5" fill="none" stroke="#3a0a1c" stroke-width="4" stroke-linecap="round"/></svg>`;
 
 /* ------------------------------------------------------------------ screens */
 let view = { at: S.unwrapped ? "home" : "gift" };
 let quip = null;            // what the mascot says next: { text, mood }
 let newest = 0;             // number of the clue that should animate in
-const total = () => Object.values(S.cases).reduce((a, c) => a + c.score, 0);
+const LAB = D.lab || [];     // the first-year questions (firstyear.js)
+const total = () => [...Object.values(S.cases), ...Object.values(S.lab)].reduce((a, c) => a + c.score, 0);
 const doneCount = () => D.solo.filter(c => S.cases[c.id]).length;
 const nextIndex = () => D.solo.findIndex(c => !S.cases[c.id]);
+const labDone = () => LAB.filter(c => S.lab[c.id]).length;
+const labItem = () => LAB.find(c => c.id === view.id);
+const labNext = () => LAB.find(c => !S.lab[c.id]);
+const labName = id => { const c = LAB.find(x => x.id === id); return c ? c.answer[S.lang] : D.terms[id][S.lang === "pl" ? 0 : 1]; };
+const labWorth = p => 500 - p.open * 100 - (p.late ? 50 : 0);
 const soloCase = () => D.solo.find(c => c.id === view.id);
 const go = (v) => { $("#toast").classList.remove("on"); view = v; quip = null; newest = 0; render(); scrollTo(0, 0); };
 
 function render() {
   document.documentElement.lang = S.lang;
   const L = t(), inGame = !["home", "gift"].includes(view.at);
-  $("#bar").innerHTML = `${inGame ? `<button class="round" data-act="back">${view.at === "duel" ? L.quit : L.back}</button>` : ""}<div class="grow"></div>
+  $("#bar").innerHTML = `${inGame ? `<button class="round" data-act="back">${view.at === "duel" ? L.quit : view.at === "labq" ? L.labBack : L.back}</button>` : ""}<div class="grow"></div>
     <div class="lang" role="group" aria-label="Język / Language"><button data-act="lang" data-v="pl" lang="pl" aria-label="Polski" aria-pressed="${S.lang === "pl"}">PL</button><button data-act="lang" data-v="en" lang="en" aria-label="English" aria-pressed="${S.lang === "en"}">EN</button></div>
     <button class="round" data-act="settings" aria-label="${L.settings}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>`;
   $("#app").innerHTML = SCREENS[view.at]();
@@ -203,12 +221,32 @@ const SCREENS = {
       return `<button class="ball ${cls}" style="left:${x / 3.4}%;top:${y / 4.3}%" data-act="open" data-id="${c.id}" aria-label="${esc(L.caseNo(i + 1) + ": " + c.title[S.lang] + (d ? `, ${d.score} ${L.pts}` : ""))}">${i + 1}</button>`;
     }).join("");
     return `<h1 class="home-title">${L.tree}</h1>${say(hello, n === 12 ? "happy" : "")}
+      ${LAB.length ? `<button class="duel labcard" data-act="lab">${manSvg(true)}<span><h2>${L.lab}</h2>${L.labSub}<b class="count">${labDone()} / ${LAB.length}</b></span></button>` : ""}
       <div class="tree">${treeSvg}${balls}<button class="star ${n === 12 ? "lit" : ""}" data-act="star" aria-label="★">${starSvg(n === 12)}</button></div>
       <section class="rank"><div class="row"><h2>${L.ranks[r]}</h2><span class="pts">${pts} ${L.pts}</span></div>
         <div class="meter"><i style="width:${top ? 100 : Math.max(4, (pts - RANKS[r]) / (RANKS[r + 1] - RANKS[r]) * 100)}%"></i></div>
         <div class="row"><small>${top ? L.topRank : L.toNext(RANKS[r + 1] - pts)}</small>${S.best > 1 ? `<small>${S.streak > 1 ? L.streak(S.streak) : L.best(S.best)}</small>` : ""}</div></section>
       <button class="duel" data-act="duel">${duelSvg}<span><h2>${S.family && S.family.on ? L.duelGo : L.duel}</h2>${L.duelSub}</span></button>
       <p class="foot">${L.disclaimer}</p>`;
+  },
+
+  lab() {
+    const L = t(), n = labDone(), nx = labNext();
+    const tray = g => `<h2 class="tray-title">${L.trays[g]}</h2><div class="tray">${LAB.map((c, i) => c.group !== g ? "" : `<button class="man ${S.lab[c.id] ? "done" : nx === c ? "next" : ""}" data-act="labOpen" data-id="${c.id}" aria-label="${esc(`${L.labNo(i + 1)}: ${S.lab[c.id] ? `${c.answer[S.lang]}, ${S.lab[c.id].score} ${L.pts}` : c.title[S.lang]}`)}">${manSvg(!!S.lab[c.id])}<span>${esc(S.lab[c.id] ? c.answer[S.lang].replace(/ \(.*/, "") : c.title[S.lang])}</span></button>`).join("")}</div>`;
+    return `<h1 class="home-title">${L.lab}</h1>${say(L.labHello[n === 0 ? 0 : n < 14 ? 1 : n < LAB.length ? 2 : 3], n === LAB.length ? "happy" : "")}
+      <p class="lab-count">${n} / ${LAB.length}</p>${tray("anatomy")}${tray("basics")}`;
+  },
+
+  labq() {
+    const L = t(), c = labItem(), d = S.lab[c.id];
+    if (d) return `<div class="verdict"><div class="stamp">${L.labRight}</div><h1>${esc(c.answer[S.lang])}</h1><p class="it" lang="it">${esc(c.answer.it)}</p><p class="score">${d.score} ${L.pts}</p></div>
+      ${say(L.labPraise[d.clues - 1], "happy", true)}${explain(c)}
+      <div class="stack">${labNext() ? `<button class="btn wide" data-act="labNext">${L.labNext}</button>` : ""}<button class="btn wide plain" data-act="back">${L.labAll}</button></div>`;
+    const p = S.labPlay[c.id];
+    return `${caseHead(L.labQ, c, labWorth(p))}${clueList(c, p.open)}
+      ${p.open < c.clues.length ? `<div style="margin-top:10px"><button class="sealed" data-act="labClue">${L.openClue(p.open + 1)}<span>−100 ${L.pts}</span></button></div>` : ""}
+      ${dots(p.open, c.clues.length)}${quip ? `<div class="case-say">${say(quip.text, quip.mood, true)}</div>` : ""}
+      <div class="answers">${p.opts.map(o => `<button class="btn plain" data-act="labGuess" data-id="${o}" ${p.wrong.includes(o) ? "disabled" : ""}>${esc(labName(o))}</button>`).join("")}</div>`;
   },
 
   play() {
@@ -268,13 +306,13 @@ const SCREENS = {
 const worthNow = p => Math.max(50, 700 - p.open * 100 - (p.opts ? 100 : 0));
 const caseHead = (eyebrow, c, worth) => `<div class="case-head"><div><p class="eyebrow">${eyebrow}</p><h1>${esc(c.title[S.lang])}</h1></div><div class="worth"><b>${worth}</b><span>${t().worth}</span></div></div>`;
 const clueList = (c, open) => `<ol class="clues">${c.clues.slice(0, open).map((q, i) => `<li class="clue ${newest === i + 1 ? "new" : ""}" id="clue${i + 1}"><div class="ico ${q.type}" aria-hidden="true">${ICON[q.type]}</div><div><h3>${t().types[q.type]}</h3><p>${esc(q[S.lang])}</p></div></li>`).join("")}</ol>`;
-const dots = open => `<div class="dots" role="img" aria-label="${open}/6">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= open ? "on" : ""}"></i>`).join("")}</div>`;
+const dots = (open, max = 6) => `<div class="dots" role="img" aria-label="${open}/${max}">${Array.from({ length: max }, (_, i) => i + 1).map(i => `<i class="${i <= open ? "on" : ""}"></i>`).join("")}</div>`;
 const scores = F => { const max = Math.max(...F.players.map(p => p.score)); return `<div class="scores">${F.players.map(p => `<div class="chip ${max > 0 && p.score === max ? "lead" : ""}">${esc(p.name)}<b>${p.score}</b></div>`).join("")}</div>`; };
 const explain = c => {
   const L = t();
   return `<section class="card"><h2>${L.why}</h2><p>${esc(c.why[S.lang])}</p></section>
     <section class="card fact"><h2>${L.fact}</h2><blockquote lang="it">${esc(c.fact.it)}</blockquote>${view.tr ? `<p class="tr">${esc(c.fact[S.lang])}</p>` : ""}<button class="link" data-act="tr" aria-expanded="${!!view.tr}">${view.tr ? L.hideTr : L.translate}</button></section>
-    <details class="card src"><summary>${L.sources}</summary><ul>${c.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a><span>${L.src[s.for]}</span></li>`).join("")}</ul></details>`;
+    <details class="card src"><summary>${L.sources}</summary><ul>${c.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a><span>${c.group ? (s.for === "fact" ? L.src.fact : s.for === "case" ? L.labQuestion : `${L.labQuestion} + ${L.src.fact}`) : L.src[s.for]}</span></li>`).join("")}</ul></details>`;
 };
 
 /* ------------------------------------------------------------------ dialogs */
@@ -334,6 +372,24 @@ function openCase(id) {
   go({ at: "play", id }); sfx.clue();
 }
 
+/* ------------------------------------------------------------------ gingerbread lab rules */
+function openLab(id) {
+  const c = LAB.find(x => x.id === id);
+  if (!S.lab[id]) { S.labPlay[id] = S.labPlay[id] || { open: 1, wrong: [], opts: shuffle([id, ...c.options]) }; sfx.clue(); }
+  go({ at: "labq", id });
+}
+function guessLab(id) {
+  const c = labItem(), p = S.labPlay[c.id];
+  if (id === c.id) {
+    S.lab[c.id] = { clues: p.open, score: labWorth(p) }; delete S.labPlay[c.id];
+    go({ at: "labq", id: c.id, fresh: true }); sfx.right(); return confetti(labNext() ? 90 : 200);
+  }
+  p.wrong.push(id); sfx.wrong();
+  if (navigator.vibrate) navigator.vibrate(80);
+  if (p.open === c.clues.length) { p.late = true; quip = { text: t().labLast, mood: "oops" }; return render(); }
+  p.open++; quip = { text: any(t().labWrong), mood: "oops" }; showClue(p.open);
+}
+
 /* ------------------------------------------------------------------ duel rules */
 function famNew() {
   const F = S.family;
@@ -364,7 +420,8 @@ const ACT = {
   lang(b) { S.lang = b.dataset.v; quip = null; render(); },
   back() {
     if (view.at === "duel") return ask(t().quitQ, t().quitYes, t().quitNo, () => { S.family.on = false; go({ at: "home" }); });
-    const was = view; go({ at: "home" });
+    const was = view; if (was.at === "labq") return go({ at: "lab" });
+    go({ at: "home" });
     if (was.fresh) {
       const b = document.querySelector(`.ball[data-id="${was.id}"]`);
       if (b && !calm) b.animate([{ transform: "translateY(-90px) rotate(-30deg) scale(1.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.3,1.5,.5,1)" });
@@ -377,6 +434,8 @@ const ACT = {
     setTimeout(() => go({ at: "home" }), calm ? 100 : 1500);
   },
   open: b => openCase(b.dataset.id),
+  lab: () => go({ at: "lab" }), labOpen: b => openLab(b.dataset.id), labNext: () => openLab(labNext().id), labGuess: b => guessLab(b.dataset.id),
+  labClue() { const p = S.labPlay[view.id]; p.open++; quip = null; sfx.clue(); showClue(p.open); },
   next: () => openCase(D.solo[nextIndex()].id),
   star() { const n = 12 - doneCount(); if (n) return toast(t().starLocked(n)); go({ at: "message" }); sfx.jingle(); confetti(200); },
   party() { sfx.jingle(); confetti(200); },
